@@ -1,0 +1,8 @@
+:root { --p: #0078d4; --g: rgba(255, 255, 255, 0.1); }
+body { margin: 0; background: #050505; color: #fff; font-family: sans-serif; overflow-x: hidden; }
+#bg { position: fixed; top: 0; z-index: -1; }
+.container { max-width: 800px; margin: 50px auto; padding: 20px; background: var(--g); backdrop-filter: blur(10px); border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); text-align: center; }
+.card { background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; margin: 10px 0; border: 1px solid transparent; transition: 0.3s; cursor: pointer; }
+.card:hover { border-color: var(--p); background: rgba(255,255,255,0.1); }
+.btn { background: var(--p); color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-size: 16px; }
+input, textarea, select { width: 90%; padding: 10px; margin: 10px 0; border-radius: 8px; border: 1px solid #444; background: #111; color: #fff; }

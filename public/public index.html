@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Azure 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <canvas id="bg"></canvas>
+    <div class="container">
+        <h1>كويز وصونداج احترافي</h1>
+        <div id="list">جاري تحميل الأسئلة...</div>
+        <br>
+        <button class="btn" onclick="location.href='/admin.html'">لوحة الأدمين</button>
+    </div>
+
+    <script>
+        // Three.js Background
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('#bg'), alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        const shape = new THREE.Mesh(new THREE.IcosahedronGeometry(10, 1), new THREE.MeshBasicMaterial({ color: 0x0078d4, wireframe: true }));
+        scene.add(shape); camera.position.z = 25;
+        function anim() { requestAnimationFrame(anim); shape.rotation.y += 0.005; renderer.render(scene, camera); }
+        anim();
+
+        // Load Data
+        fetch('/api/quizzes').then(r => r.json()).then(data => {
+            const div = document.getElementById('list');
+            if(data.length === 0) div.innerHTML = "لا توجد عناصر حالياً.";
+            else div.innerHTML = data.map(item => `<div class="card"><h3>${item.title}</h3><p>النوع: ${item.type}</p></div>`).join('');
+        });
+    </script>
+</body>
+</html>

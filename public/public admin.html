@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Admin</title>
+</head>
+<body>
+    <div class="container">
+        <h2>إضافة كويز جديد</h2>
+        <input type="text" id="t" placeholder="العنوان">
+        <select id="type"><option value="quiz">كويز</option><option value="survey">صونداج</option></select>
+        <textarea id="q" placeholder='الأسئلة بـ JSON مثلاً: [{"q":"ما عاصمة المغرب؟", "a":["الرباط","كازا"], "ok":0}]'></textarea>
+        <button class="btn" onclick="send()">نشر في Azure</button>
+        <button class="btn" style="background:#555" onclick="location.href='/'">رجوع</button>
+    </div>
+    <script>
+        async function send() {
+            const data = { id: Date.now().toString(), title: document.getElementById('t').value, type: document.getElementById('type').value, content: JSON.parse(document.getElementById('q').value) };
+            await fetch('/api/quizzes', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data) });
+            alert("تم الحفظ!"); location.href = '/';
+        }
+    </script>
+</body>
+</html>
